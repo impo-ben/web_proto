@@ -10,6 +10,12 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  const imagePath = key => window.PROTOLEAP_IMAGES?.[key] || '';
+  document.querySelectorAll('img[data-image]').forEach(img => {
+    const path = imagePath(img.dataset.image);
+    if (path) img.src = path;
+  });
+
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   if(isTouch){ document.body.classList.add('touch'); }
@@ -50,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- 5. ACTIVE NAV SECTION ---------- */
   const navLinks = document.querySelectorAll('[data-nav]');
-  const sections = ['home','services','products','gallery','contact']
+  const sections = ['home','about','services','products','training','contact']
     .map(id => document.getElementById(id)).filter(Boolean);
 
   const setActiveNav = () => {
@@ -231,136 +237,7 @@ if ('IntersectionObserver' in window) {
     }, { threshold:0.3 });
     procIo.observe(processSection);
   }
-/* ---------- 14. GALLERY FILTERING ---------- */
-
-const filterBtns = document.querySelectorAll('.filter-btn');
-const galleryItems = document.querySelectorAll('.gallery-item');
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => {
-      b.classList.remove('active');
-    });
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    galleryItems.forEach(item => {
-      const categories = (item.dataset.cat || '')
-        .trim()
-        .split(/\s+/);
-      const match =
-        filter === 'all' ||
-        categories.includes(filter);
-      item.classList.toggle(
-        'filtered-out',
-        !match
-      );
-    });
-  });
-});
-/* ---------- 15. GALLERY MODAL ---------- */
-const modal = document.getElementById('galleryModal');
-const modalVisual = document.getElementById('modalVisual');
-const modalTitle = document.getElementById('modalTitle');
-const modalCategory = document.getElementById('modalCategory');
-const modalDesc = document.getElementById('modalDesc');
-let lastFocused = null;
-const openModal = (item) => {
-  lastFocused = document.activeElement;
-  const visualEl = item.querySelector('.gallery-visual');
-  const img = item.querySelector('img');
-  modalVisual.className = 'modal-visual';
-  modalVisual.style.backgroundImage = '';
-  modalVisual.style.backgroundSize = '';
-  modalVisual.style.backgroundPosition = '';
-  if (
-    img &&
-    img.style.display !== 'none' &&
-    img.complete &&
-    img.naturalWidth > 0
-  ) {
-    modalVisual.style.backgroundImage =
-      `url("${img.currentSrc || img.src}")`;
-
-    modalVisual.style.backgroundSize = 'cover';
-    modalVisual.style.backgroundPosition = 'center';
-  } else {
-    if (visualEl) {
-      const computedStyle =
-        getComputedStyle(visualEl);
-      if (
-        computedStyle.backgroundImage &&
-        computedStyle.backgroundImage !== 'none'
-      ) {
-        modalVisual.style.backgroundImage =
-          computedStyle.backgroundImage;
-        modalVisual.style.backgroundSize = 'cover';
-        modalVisual.style.backgroundPosition = 'center';
-      }
-      const visualClass =
-        Array.from(visualEl.classList)
-          .find(c => c.startsWith('gv-'));
-      if (visualClass) {
-        modalVisual.classList.add(visualClass);
-      }
-    }
-  }
-  modalTitle.textContent =
-    item.dataset.title || '';
-  modalCategory.textContent =
-    item.dataset.category || '';
-  modalDesc.textContent =
-    item.dataset.desc || '';
-  modal.classList.add('open');
-  document.body.classList.add('no-scroll');
-  const closeButton =
-    modal.querySelector('.modal-close');
-  if (closeButton) {
-    closeButton.focus();
-  }
-};
-const closeModal = () => {
-  modal.classList.remove('open');
-  document.body.classList.remove('no-scroll');
-  if (
-    lastFocused &&
-    typeof lastFocused.focus === 'function'
-  ) {
-    lastFocused.focus();
-  }
-};
-/* ---------- GALLERY ITEM EVENTS ---------- */
-galleryItems.forEach(item => {
-  item.addEventListener('click', () => {
-    openModal(item);
-  });
-  item.addEventListener('keydown', (e) => {
-    if (
-      e.key === 'Enter' ||
-      e.key === ' '
-    ) {
-      e.preventDefault();
-      openModal(item);
-    }
-  });
-});
-/* ---------- MODAL CLOSE BUTTONS ---------- */
-modal
-  .querySelectorAll('[data-modal-close]')
-  .forEach(el => {
-    el.addEventListener(
-      'click',
-      closeModal
-    );
-  });
-/* ---------- ESCAPE KEY ---------- */
-document.addEventListener('keydown', (e) => {
-  if (
-    e.key === 'Escape' &&
-    modal.classList.contains('open')
-  ) {
-    closeModal();
-  }
-});
-  /* ---------- 16. CONTACT FORM VALIDATION ---------- */
+/* ---------- 16. CONTACT FORM VALIDATION ---------- */
   const form = document.getElementById('contactForm');
   const formSuccess = document.getElementById('formSuccess');
   const validators = {
@@ -421,7 +298,8 @@ document.addEventListener('keydown', (e) => {
       const data = new FormData(form);
       const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone')}\nOrganization: ${data.get('organization') || '-'}\nRequirement: ${data.get('requirement')}\n\n${data.get('message')}`;
       window.location.href = `mailto:protoleapinnovations@gmail.com?subject=${encodeURIComponent('New enquiry from website')}&body=${encodeURIComponent(body)}`;
-      showSuccess();
+      formSuccess.textContent = "Your email app has been opened. Send the draft to complete your enquiry.";
+      formSuccess.classList.add("show");
     };
 
     if(!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY'){
@@ -473,10 +351,10 @@ document.addEventListener('keydown', (e) => {
       desc: 'Four kit tiers, each building on the last — from a first motorized build to a competition-ready platform.',
       requirement: 'Robotics',
       items: [
-        { name:'STARTER KIT', tag:'Beginner', desc:'Entry-level chassis, motors and sensors for first-time builders learning motion and control basics.' },
-        { name:'LINE-FOLLOWER KIT', tag:'Guided Build', desc:'A guided build focused on sensor calibration and basic autonomous navigation logic.' },
-        { name:'OBSTACLE-AVOIDANCE KIT', tag:'Intermediate', desc:'Ultrasonic sensing and reactive control for a mobile platform that senses its surroundings.' },
-        { name:'COMPETITION-READY KIT', tag:'Advanced', desc:'A configurable platform built for robotics competitions and advanced project work.' }
+        { name:'STARTER KIT', imageKey:'product-starter-kit', tag:'Beginner', desc:'Entry-level chassis, motors and sensors for first-time builders learning motion and control basics.' },
+        { name:'LINE-FOLLOWER KIT', imageKey:'product-line-follower-kit', tag:'Guided Build', desc:'A guided build focused on sensor calibration and basic autonomous navigation logic.' },
+        { name:'OBSTACLE-AVOIDANCE KIT', imageKey:'product-obstacle-avoidance-kit', tag:'Intermediate', desc:'Ultrasonic sensing and reactive control for a mobile platform that senses its surroundings.' },
+        { name:'COMPETITION-READY KIT', imageKey:'product-competition-ready-kit', tag:'Advanced', desc:'A configurable platform built for robotics competitions and advanced project work.' }
       ]
     },
     iot: {
@@ -486,9 +364,9 @@ document.addEventListener('keydown', (e) => {
       desc: 'Three board tiers for connected projects — from simple sensing to a multi-sensor gateway.',
       requirement: 'IoT',
       items: [
-        { name:'BASIC SENSOR BOARD', tag:'Entry', desc:'Temperature, humidity and basic I/O for simple monitoring projects.' },
-        { name:'WI-FI CONNECTED BOARD', tag:'Connected', desc:'Onboard wireless connectivity for cloud-linked, real-time data projects.' },
-        { name:'MULTI-SENSOR GATEWAY BOARD', tag:'Advanced', desc:'Multiple sensor inputs routed through a single connected gateway for larger systems.' }
+        { name:'BASIC SENSOR BOARD', imageKey:'product-basic-sensor-board', tag:'Entry', desc:'Temperature, humidity and basic I/O for simple monitoring projects.' },
+        { name:'WI-FI CONNECTED BOARD', imageKey:'product-wi-fi-connected-board', tag:'Connected', desc:'Onboard wireless connectivity for cloud-linked, real-time data projects.' },
+        { name:'MULTI-SENSOR GATEWAY BOARD', imageKey:'product-multi-sensor-gateway-board', tag:'Advanced', desc:'Multiple sensor inputs routed through a single connected gateway for larger systems.' }
       ]
     },
     pcb: {
@@ -498,10 +376,10 @@ document.addEventListener('keydown', (e) => {
       desc: 'Four module types covering common circuit needs, from simple prototypes to power control.',
       requirement: 'PCB Design',
       items: [
-        { name:'SINGLE-LAYER PROTOTYPE BOARD', tag:'Prototype', desc:'Simple circuits and low-complexity prototype builds.' },
-        { name:'DOUBLE-LAYER DESIGN BOARD', tag:'Standard', desc:'Denser routing for more complex embedded designs.' },
-        { name:'SENSOR INTERFACE MODULE', tag:'Interface', desc:'Purpose-built boards for interfacing multiple sensors with a controller.' },
-        { name:'POWER & CONTROL MODULE', tag:'Power', desc:'Boards designed around motor drivers, relays and power regulation.' }
+        { name:'SINGLE-LAYER PROTOTYPE BOARD', imageKey:'product-single-layer-prototype-board', tag:'Prototype', desc:'Simple circuits and low-complexity prototype builds.' },
+        { name:'DOUBLE-LAYER DESIGN BOARD', imageKey:'product-double-layer-design-board', tag:'Standard', desc:'Denser routing for more complex embedded designs.' },
+        { name:'SENSOR INTERFACE MODULE', imageKey:'product-sensor-interface-module', tag:'Interface', desc:'Purpose-built boards for interfacing multiple sensors with a controller.' },
+        { name:'POWER & CONTROL MODULE', imageKey:'product-power-control-module', tag:'Power', desc:'Boards designed around motor drivers, relays and power regulation.' }
       ]
     },
     '3d': {
@@ -511,10 +389,10 @@ document.addEventListener('keydown', (e) => {
       desc: 'Four categories of printed parts to support builds from enclosures to working mechanisms.',
       requirement: '3D Design',
       items: [
-        { name:'ENCLOSURE SETS', tag:'Housing', desc:'Custom housings and protective casings for electronics and prototypes.' },
-        { name:'MOUNTING & BRACKET SETS', tag:'Structural', desc:'Structural brackets and mounts for sensors, motors and frames.' },
-        { name:'FUNCTIONAL MECHANISM PARTS', tag:'Mechanism', desc:'Gears, links and moving parts designed for working mechanisms.' },
-        { name:'RAPID CONCEPT MODELS', tag:'Concept', desc:'Fast-turnaround prints for early-stage concept and form testing.' }
+        { name:'ENCLOSURE SETS', imageKey:'product-enclosure-sets', tag:'Housing', desc:'Custom housings and protective casings for electronics and prototypes.' },
+        { name:'MOUNTING & BRACKET SETS', imageKey:'product-mounting-bracket-sets', tag:'Structural', desc:'Structural brackets and mounts for sensors, motors and frames.' },
+        { name:'FUNCTIONAL MECHANISM PARTS', imageKey:'product-functional-mechanism-parts', tag:'Mechanism', desc:'Gears, links and moving parts designed for working mechanisms.' },
+        { name:'RAPID CONCEPT MODELS', imageKey:'product-rapid-concept-models', tag:'Concept', desc:'Fast-turnaround prints for early-stage concept and form testing.' }
       ]
     }
   };
@@ -548,14 +426,14 @@ document.addEventListener('keydown', (e) => {
     const data = PRODUCT_DATA[key];
     if(!data || !productModal) return;
     lastProductFocused = triggerEl || document.activeElement;
-    prodModalIcon.src = data.icon;
+    prodModalIcon.src = imagePath('product-header-' + key);
     prodModalIcon.alt = data.title;
     prodModalEyebrow.textContent = data.eyebrow;
     prodModalTitle.textContent = data.title;
     prodModalDesc.textContent = data.desc;
     prodModalTiles.innerHTML = data.items.map(item => `
       <div class="product-tile">
-        <div class="product-tile-img"><img src="${data.icon}" alt="${item.name}" loading="lazy"></div>
+        <div class="product-tile-img"><img src="${imagePath(item.imageKey)}" alt="${item.name}" loading="lazy"></div>
         <div class="product-tile-body">
           <span class="product-tile-tag">${item.tag}</span>
           <h4>${item.name}</h4>
