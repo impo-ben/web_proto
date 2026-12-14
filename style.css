@@ -1102,3 +1102,32 @@ body::before,body::after,.cursor-dot,.cursor-ring,.marquee,.rail{display:none!im
 @keyframes icon-glow{from{filter:drop-shadow(0 0 0 #f4b942);transform:scale(.95)}to{filter:drop-shadow(0 0 5px #f4b942);transform:scale(1.15)}}
 @keyframes icon-slider{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.stage-icon,.stage-icon svg,.stage-icon circle,.stage-icon:after,.service-card-bg img,.training-grid img{animation:none!important;transition:none!important;transform:none!important;scale:1!important}}
+
+/* Responsive product dialog and dedicated hero */
+.hero-image img{display:block;object-position:58% center}
+body.product-dialog-open{position:fixed;width:100%;overflow:hidden;left:0;right:0}
+#productModal{position:fixed;inset:0;z-index:10000;pointer-events:none;padding:clamp(8px,3vw,32px);height:100vh;height:100dvh;box-sizing:border-box}
+#productModal.open{pointer-events:auto}
+#productModal .modal-content{max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;transform:translateY(18px) scale(.98);transition:transform .3s ease,opacity .3s ease;opacity:0}
+#productModal.open .modal-content{transform:none;opacity:1}
+#productModal .modal-close{position:sticky;top:0;float:right;margin:0 0 8px 8px;width:44px;height:44px;background:#edf7f5;color:#075d73;touch-action:manipulation}
+#productModal .product-modal-header{padding-right:0;clear:none}
+#productModal .product-tile{min-width:0}
+.product-actions button,#productModal button{min-height:44px;touch-action:manipulation}
+@media(max-width:700px){
+ #productModal{align-items:flex-end;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+ #productModal .modal-content{padding:16px;border-radius:20px;max-height:calc(100dvh - 16px);width:100%}
+ #productModal .product-modal-header{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+ #productModal .product-tiles{grid-template-columns:minmax(0,1fr)}
+ #productModal .product-tile-img{height:180px}
+ .hero-image img{height:auto;aspect-ratio:16/10;object-fit:cover}
+ .hero-image{min-height:0}
+ .product-actions .btn{flex:1 1 130px}
+}
+@media(hover:none),(pointer:coarse){
+ .product-card:hover,.product-tile:hover,.service-card:hover,.training-grid article:hover{transform:none}
+ .product-actions button:active,#productModal button:active{transform:scale(.97);filter:brightness(.94)}
+ :is(.philosophy-stage,.process-step):active .stage-icon{transform:scale(1.12);box-shadow:0 0 20px #087e8044}
+ #productModal .modal-backdrop{backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){#productModal,#productModal .modal-content{transition:none!important;transform:none!important}.product-actions button:active,#productModal button:active{transform:none}}

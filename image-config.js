@@ -32,7 +32,7 @@ window.PROTOLEAP_IMAGES = {
   "service-project": "assets/editorial/service-project.webp",
   "service-training": "assets/editorial/service-training.webp",
   "service-workshop": "assets/editorial/service-workshop.webp",
-  "hero": "assets/branding/hero-tech.svg",
+  "hero": "assets/editorial/hero-engineering.webp",
   "service-custom": "assets/editorial/service-custom.webp",
   "training-robotics": "assets/editorial/training-robotics.webp",
   "training-embedded": "assets/editorial/training-embedded.webp",

@@ -59,7 +59,7 @@
 </div>
 <main id="main">
 <!-- ============ 01 HOME ============ -->
-<section class="hero" id="home"><div class="new-hero"><div class="hero-copy"><p class="eyebrow">ENGINEERING · EDUCATION · INNOVATION</p><h1>Turn curiosity into <span>real technology.</span></h1><p>From hands-on robotics and embedded systems to intelligent products and functional prototypes. Learn, engineer and build with ProtoLeap Innovations.</p><div class="hero-cta"><a class="btn btn-primary" href="#contact">Start a project →</a><a class="btn btn-ghost" href="#training">Explore training →</a></div><div class="hero-meta">Robotics / AI / IoT / Product development</div></div><div class="hero-image"><img alt="Illustrative robotics engineering kits" src="assets/editorial/category-robotics.webp"/><div class="hero-image-caption">FROM PROTOTYPE TO REALITY <small>Concept imagery</small></div></div></div></section>
+<section class="hero" id="home"><div class="new-hero"><div class="hero-copy"><p class="eyebrow">ENGINEERING · EDUCATION · INNOVATION</p><h1>Turn curiosity into <span>real technology.</span></h1><p>From hands-on robotics and embedded systems to intelligent products and functional prototypes. Learn, engineer and build with ProtoLeap Innovations.</p><div class="hero-cta"><a class="btn btn-primary" href="#contact">Start a project →</a><a class="btn btn-ghost" href="#training">Explore training →</a></div><div class="hero-meta">Robotics / AI / IoT / Product development</div></div><div class="hero-image"><img alt="Illustrative engineering laboratory with a robotic arm, rover and electronic prototypes" data-image="hero" src="assets/editorial/hero-engineering.webp" srcset="assets/editorial/hero-engineering-mobile.webp 824w, assets/editorial/hero-engineering.webp 1648w" sizes="(max-width: 700px) 100vw, 50vw" width="1648" height="928" fetchpriority="high"/><div class="hero-image-caption">FROM PROTOTYPE TO REALITY <small>Concept imagery</small></div></div></div></section>
 <!-- ============ TECH MARQUEE DIVIDER ============ -->
 <div aria-hidden="true" class="marquee">
 <div class="marquee-track">
@@ -261,7 +261,7 @@
 <h3>ROBOTICS LEARNING KITS</h3>
 <p>Modular robotics kits built for hands-on learning — from first builds to advanced autonomous platforms.</p>
 <div class="product-actions">
-<button class="btn btn-primary btn-sm magnetic" data-open-product="">VIEW 4 KITS <span class="arrow">→</span></button>
+<button class="btn btn-primary btn-sm magnetic" type="button" aria-haspopup="dialog" aria-controls="productModal" data-open-product="">VIEW 4 KITS <span class="arrow">→</span></button>
 <button class="btn btn-ghost btn-sm magnetic" data-quote="Robotics">REQUEST QUOTE</button>
 </div>
 </div>
@@ -275,7 +275,7 @@
 <h3>IoT STARTER BOARDS</h3>
 <p>Sensor-ready development boards for building and testing connected, real-time systems.</p>
 <div class="product-actions">
-<button class="btn btn-primary btn-sm magnetic" data-open-product="">VIEW 3 BOARDS <span class="arrow">→</span></button>
+<button class="btn btn-primary btn-sm magnetic" type="button" aria-haspopup="dialog" aria-controls="productModal" data-open-product="">VIEW 3 BOARDS <span class="arrow">→</span></button>
 <button class="btn btn-ghost btn-sm magnetic" data-quote="IoT">REQUEST QUOTE</button>
 </div>
 </div>
@@ -289,7 +289,7 @@
 <h3>CUSTOM PCB MODULES</h3>
 <p>Application-ready circuit boards, designed and fabricated for your specific project requirements.</p>
 <div class="product-actions">
-<button class="btn btn-primary btn-sm magnetic" data-open-product="">VIEW 4 MODULES <span class="arrow">→</span></button>
+<button class="btn btn-primary btn-sm magnetic" type="button" aria-haspopup="dialog" aria-controls="productModal" data-open-product="">VIEW 4 MODULES <span class="arrow">→</span></button>
 <button class="btn btn-ghost btn-sm magnetic" data-quote="PCB Design">REQUEST QUOTE</button>
 </div>
 </div>
@@ -303,7 +303,7 @@
 <h3>3D PRINTED COMPONENT SETS</h3>
 <p>Mechanical parts, enclosures and fixtures produced to fit directly into your prototype or product build.</p>
 <div class="product-actions">
-<button class="btn btn-primary btn-sm magnetic" data-open-product="">VIEW 4 SETS <span class="arrow">→</span></button>
+<button class="btn btn-primary btn-sm magnetic" type="button" aria-haspopup="dialog" aria-controls="productModal" data-open-product="">VIEW 4 SETS <span class="arrow">→</span></button>
 <button class="btn btn-ghost btn-sm magnetic" data-quote="3D Design">REQUEST QUOTE</button>
 </div>
 </div>
@@ -386,10 +386,10 @@
 </main>
 <!-- ============ GALLERY MODAL ============ -->
 <!-- ============ PRODUCT DETAIL MODAL ============ -->
-<div aria-labelledby="prodModalTitle" aria-modal="true" class="modal product-modal" id="productModal" role="dialog">
+<div aria-labelledby="prodModalTitle" aria-modal="true" aria-hidden="true" inert class="modal product-modal" id="productModal" role="dialog">
 <div class="modal-backdrop" data-modal-close=""></div>
 <div class="modal-content product-modal-content">
-<button aria-label="Close" class="modal-close" data-modal-close="">×</button>
+<button aria-label="Close product details" type="button" class="modal-close" data-modal-close="">×</button>
 <div class="product-modal-header">
 <img alt="" class="product-modal-icon" id="prodModalIcon" src=""/>
 <div>
