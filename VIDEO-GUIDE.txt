@@ -1,0 +1,2 @@
+Video showcase: edit video-config.js and set each url to your actual Instagram reel, YouTube video/Short, or local MP4 file. Cards open the video in a new tab. Empty URLs link to the YouTube channel and are labelled concept previews. No third-party videos are copied or embedded. Pause/resume is available and reduced-motion preferences are respected.
+WhatsApp assistant handoff opens the supplied business number; it is not a WhatsApp Business API bot. Contact form still needs a Web3Forms key for direct submissions; mailto fallback uses the new email.

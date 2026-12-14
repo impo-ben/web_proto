@@ -1,4 +1,4 @@
-// Edit each path independently. Paths are relative to index.html.
+// Edit image paths independently.
 window.PROTOLEAP_IMAGES = {
   "product-cover-robotics": "assets/editorial/category-robotics.webp",
   "product-header-robotics": "assets/editorial/category-robotics.webp",
@@ -23,14 +23,19 @@ window.PROTOLEAP_IMAGES = {
   "product-mounting-bracket-sets": "assets/editorial/product-mounting-bracket-sets.webp",
   "product-functional-mechanism-parts": "assets/editorial/product-functional-mechanism-parts.webp",
   "product-rapid-concept-models": "assets/editorial/product-rapid-concept-models.webp",
-  "service-robotics": "assets/services/robotics.svg",
-  "service-embedded": "assets/services/embedded.svg",
-  "service-iot": "assets/services/iot.svg",
-  "service-ai": "assets/services/ai.svg",
-  "service-pcb": "assets/services/pcb.svg",
-  "service-3d": "assets/services/3d.svg",
-  "service-project": "assets/illustrations/prototyping.svg",
-  "service-training": "assets/services/training.svg",
-  "service-workshop": "assets/services/workshop.svg",
-  "hero": "assets/branding/hero-tech.svg"
+  "service-robotics": "assets/editorial/service-robotics.webp",
+  "service-embedded": "assets/editorial/service-embedded.webp",
+  "service-iot": "assets/editorial/service-iot.webp",
+  "service-ai": "assets/editorial/service-ai.webp",
+  "service-pcb": "assets/editorial/service-pcb.webp",
+  "service-3d": "assets/editorial/service-3d.webp",
+  "service-project": "assets/editorial/service-project.webp",
+  "service-training": "assets/editorial/service-training.webp",
+  "service-workshop": "assets/editorial/service-workshop.webp",
+  "hero": "assets/branding/hero-tech.svg",
+  "service-custom": "assets/editorial/service-custom.webp",
+  "training-robotics": "assets/editorial/training-robotics.webp",
+  "training-embedded": "assets/editorial/training-embedded.webp",
+  "training-ai": "assets/editorial/training-ai.webp",
+  "training-prototyping": "assets/editorial/training-prototyping.webp"
 };

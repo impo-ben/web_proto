@@ -19,7 +19,7 @@ email app pre-filled with their message (a safe fallback) instead of
 landing straight in your inbox. To fix that for free:
 
   1. Go to https://web3forms.com and click "Get Access Key" — enter
-     protoleapinnovations@gmail.com. No account or payment required.
+     info@protoleapinnovations.com. No account or payment required.
   2. Copy the access key they email you.
   3. Open index.html, find this line near the top of the contact form:
         <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">

@@ -50,13 +50,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.getElementById('nav');
   const onScrollNav = () => {
     nav.classList.toggle('scrolled', window.scrollY > 40);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    nav.style.setProperty('--progress', max > 0 ? Math.min(1, scrollY/max) : 0);
   };
   onScrollNav();
   window.addEventListener('scroll', onScrollNav, { passive:true });
 
   /* ---------- 5. ACTIVE NAV SECTION ---------- */
   const navLinks = document.querySelectorAll('[data-nav]');
-  const sections = ['home','about','services','products','training','contact']
+  const sections = ['home','about','services','products','training','in-motion','contact']
     .map(id => document.getElementById(id)).filter(Boolean);
 
   const setActiveNav = () => {
@@ -94,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = document.querySelector(targetId);
       if(target){
         e.preventDefault();
-        const y = target.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 900 ? 70 : 0);
+        const y = targetId === '#home' ? 0 : target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight;
         window.scrollTo({ top:y, behavior: prefersReduced ? 'auto' : 'smooth' });
       }
     });
@@ -181,7 +183,7 @@ if ('IntersectionObserver' in window) {
   /* ---------- 11. CUSTOM CURSOR ---------- */
   const cursorDot = document.querySelector('.cursor-dot');
   const cursorRing = document.querySelector('.cursor-ring');
-  if(cursorDot && cursorRing && !isTouch){
+  if(cursorDot && cursorRing && !isTouch && getComputedStyle(cursorDot).display !== 'none'){
     let ringX = window.innerWidth/2, ringY = window.innerHeight/2;
     let mouseX = ringX, mouseY = ringY;
     window.addEventListener('mousemove', (e) => {
@@ -297,7 +299,7 @@ if ('IntersectionObserver' in window) {
       // Free-hosting fallback: open the visitor's email client pre-filled with their message.
       const data = new FormData(form);
       const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone')}\nOrganization: ${data.get('organization') || '-'}\nRequirement: ${data.get('requirement')}\n\n${data.get('message')}`;
-      window.location.href = `mailto:protoleapinnovations@gmail.com?subject=${encodeURIComponent('New enquiry from website')}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:info@protoleapinnovations.com?subject=${encodeURIComponent('New enquiry from website')}&body=${encodeURIComponent(body)}`;
       formSuccess.textContent = "Your email app has been opened. Send the draft to complete your enquiry.";
       formSuccess.classList.add("show");
     };
@@ -487,140 +489,9 @@ if ('IntersectionObserver' in window) {
     });
   });
 
-  /* ---------- CHATBOT (free, rule-based assistant) ---------- */
-  const chatToggle = document.getElementById('chatToggle');
-  const chatPanel = document.getElementById('chatPanel');
-  const chatClose = document.getElementById('chatClose');
-  const chatBody = document.getElementById('chatBody');
-  const chatQuick = document.getElementById('chatQuick');
-  const chatForm = document.getElementById('chatForm');
-  const chatInput = document.getElementById('chatInput');
-  const chatBadge = document.getElementById('chatBadge');
-
-  if(chatToggle && chatPanel){
-    const CHAT_QUICK_REPLIES = [
-      { label:'Our Services', reply:'services' },
-      { label:'Our Products', reply:'products' },
-      { label:'Get a Quote', reply:'quote' },
-      { label:'Contact Details', reply:'contact' }
-    ];
-
-    // Simple keyword-matched FAQ responses. This runs entirely in the browser —
-    // no external API, no cost. To upgrade to a real AI assistant later, replace
-    // the body of getBotReply() with a fetch() call to an LLM API of your choice.
-    const getBotReply = (raw) => {
-      const msg = raw.toLowerCase();
-      if(/service|offer|what do you do|capab/.test(msg) || msg === 'services'){
-        return "We work across Robotics & Automation, Embedded Systems, IoT, AI + Hardware, PCB Design, 3D Design & Printing, Project Development, and Training & Internships. Want me to jump you to the Services section?";
-      }
-      if(/product|kit|board|module/.test(msg) || msg === 'products'){
-        return "We offer Robotics Learning Kits, IoT Starter Boards, Custom PCB Modules and 3D Printed Component Sets. Click any product card on the site to see the individual tiers.";
-      }
-      if(/quote|price|cost|pricing|how much/.test(msg) || msg === 'quote'){
-        return "I can take you straight to our enquiry form — just tell me what it's for (e.g. training, a robotics project, PCB design) and I'll pre-fill it for you. Or click 'Get a Quote' below.";
-      }
-      if(/contact|phone|email|number|reach|call/.test(msg) || msg === 'contact'){
-        return "You can reach ProtoLeap Innovations at 97471 19885 or protoleapinnovations@gmail.com. Want me to open the contact form instead?";
-      }
-      if(/training|internship|workshop|learn/.test(msg)){
-        return "We run hands-on training, internships and workshops across robotics, embedded systems, IoT and AI. I can pre-fill an enquiry for Training if you'd like.";
-      }
-      if(/robot/.test(msg)){ return "Robotics is one of our core areas — from educational platforms to custom automation builds. Want to see our Robotics Learning Kits or request a quote?"; }
-      if(/iot/.test(msg)){ return "Our IoT work covers connected sensors, monitoring and real-time systems. Take a look at the IoT Starter Boards in the Products section."; }
-      if(/pcb|circuit/.test(msg)){ return "We design and fabricate custom PCBs — from single-layer prototypes to power control modules. Check out Custom PCB Modules in Products."; }
-      if(/3d|print/.test(msg)){ return "We handle CAD modelling, mechanical design and 3D printing for prototypes and finished components."; }
-      if(/hi|hello|hey/.test(msg)){ return "Hey there! I'm the ProtoLeap Assistant. Ask me about our services, products, or how to get a quote."; }
-      if(/thank/.test(msg)){ return "Anytime! Let me know if there's anything else I can help with."; }
-      return "I might not have that one covered yet — but our team can help directly. Try 97471 19885, protoleapinnovations@gmail.com, or use the contact form and we'll get back to you.";
-    };
-
-    const addMsg = (text, who) => {
-      const el = document.createElement('div');
-      el.className = 'chat-msg ' + who;
-      el.textContent = text;
-      chatBody.appendChild(el);
-      chatBody.scrollTop = chatBody.scrollHeight;
-    };
-    const addTyping = () => {
-      const el = document.createElement('div');
-      el.className = 'chat-msg bot typing';
-      el.innerHTML = '<span></span><span></span><span></span>';
-      chatBody.appendChild(el);
-      chatBody.scrollTop = chatBody.scrollHeight;
-      return el;
-    };
-    const botRespond = (userText) => {
-      const typingEl = addTyping();
-      setTimeout(() => {
-        typingEl.remove();
-        addMsg(getBotReply(userText), 'bot');
-        if(/quote/.test(userText.toLowerCase())){
-          setTimeout(() => { closeChat(); requestQuote('Other'); }, 900);
-        }
-        if(/contact/.test(userText.toLowerCase()) && !/product|service/.test(userText.toLowerCase())){
-          setTimeout(() => { closeChat(); requestQuote(''); }, 900);
-        }
-      }, prefersReduced ? 50 : 700 + Math.random() * 500);
-    };
-    const renderQuick = () => {
-      chatQuick.innerHTML = '';
-      CHAT_QUICK_REPLIES.forEach(q => {
-        const b = document.createElement('button');
-        b.className = 'chat-chip';
-        b.type = 'button';
-        b.textContent = q.label;
-        b.addEventListener('click', () => {
-          addMsg(q.label, 'user');
-          botRespond(q.reply);
-        });
-        chatQuick.appendChild(b);
-      });
-    };
-
-    let chatInitialized = false;
-    const openChat = () => {
-      chatPanel.classList.add('open');
-      chatToggle.classList.add('open');
-      chatToggle.setAttribute('aria-expanded', 'true');
-      chatBadge.style.display = 'none';
-      if(!chatInitialized){
-        addMsg("Hi! I'm the ProtoLeap Assistant. Ask about our services, products, or how to get in touch.", 'bot');
-        renderQuick();
-        chatInitialized = true;
-      }
-      setTimeout(() => chatInput.focus(), 300);
-    };
-    const closeChat = () => {
-      chatPanel.classList.remove('open');
-      chatToggle.classList.remove('open');
-      chatToggle.setAttribute('aria-expanded', 'false');
-    };
-
-    chatToggle.addEventListener('click', () => {
-      chatPanel.classList.contains('open') ? closeChat() : openChat();
-    });
-    chatClose.addEventListener('click', closeChat);
-    document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && chatPanel.classList.contains('open')) closeChat(); });
-
-    chatForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = chatInput.value.trim();
-      if(!val) return;
-      addMsg(val, 'user');
-      chatInput.value = '';
-      botRespond(val);
-    });
-  }
-
   /* ---------- FOOTER YEAR ---------- */
   const copyYear = document.getElementById('copyYear');
   if(copyYear) copyYear.textContent = new Date().getFullYear();
-
-  /* ---------- 17. BACK TO TOP ---------- */
-  const backToTop = document.getElementById('backToTop');
-  backToTop.addEventListener('click', () => {
-    window.scrollTo({ top:0, behavior: prefersReduced ? 'auto' : 'smooth' });
-  });
 
   /* ---------- 18. REDUCED MOTION HANDLING ---------- */
   if(prefersReduced){
