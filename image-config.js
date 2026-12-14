@@ -1,4 +1,3 @@
-// Edit image paths independently.
 window.PROTOLEAP_IMAGES = {
   "product-cover-robotics": "assets/editorial/category-robotics.webp",
   "product-header-robotics": "assets/editorial/category-robotics.webp",
@@ -32,10 +31,29 @@ window.PROTOLEAP_IMAGES = {
   "service-project": "assets/editorial/service-project.webp",
   "service-training": "assets/editorial/service-training.webp",
   "service-workshop": "assets/editorial/service-workshop.webp",
-  "hero": "assets/editorial/hero-engineering.webp",
+  "hero": "assets/supplied/hero.webp",
   "service-custom": "assets/editorial/service-custom.webp",
   "training-robotics": "assets/editorial/training-robotics.webp",
   "training-embedded": "assets/editorial/training-embedded.webp",
   "training-ai": "assets/editorial/training-ai.webp",
-  "training-prototyping": "assets/editorial/training-prototyping.webp"
+  "training-prototyping": "assets/editorial/training-prototyping.webp",
+  "training-1": "assets/supplied/training-1.webp",
+  "training-2": "assets/supplied/training-2.webp",
+  "training-3": "assets/supplied/training-3.webp",
+  "training-4": "assets/supplied/training-4.webp",
+  "training-5": "assets/supplied/training-5.webp",
+  "training-6": "assets/supplied/training-6.webp",
+  "training-7": "assets/supplied/training-7.webp",
+  "training-8": "assets/supplied/training-8.webp",
+  "training-9": "assets/supplied/training-9.webp",
+  "training-10": "assets/supplied/training-10.webp",
+  "training-11": "assets/supplied/training-11.webp",
+  "events": "assets/supplied/events.webp",
+  "gallery-1": "assets/supplied/gallery-1.webp",
+  "gallery-2": "assets/supplied/gallery-2.webp",
+  "gallery-3": "assets/supplied/gallery-3.webp",
+  "gallery-4": "assets/supplied/gallery-4.webp",
+  "gallery-5": "assets/supplied/gallery-5.webp",
+  "gallery-6": "assets/supplied/gallery-6.webp",
+  "gallery-7": "assets/supplied/gallery-7.webp"
 };
