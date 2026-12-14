@@ -71,30 +71,17 @@ specifically so it's a drop-in swap later.
 
 5. LOCAL VISUAL ASSETS
 -----------------------
-The website is now self-contained for its visual assets. The external
-Unsplash image dependencies have been replaced with original SVG artwork
-that matches the ProtoLeap dark/teal engineering visual language.
+The website keeps its visual assets locally in the assets/ folder.
 
-Branding:
-    assets/branding/logo.svg
-    assets/branding/hero-tech.svg
+Branding: assets/branding/
+Service and training photography: assets/editorial/
+and assets/supplied/
+Product imagery and icons: assets/editorial/ and assets/products/
+Technical illustrations: assets/illustrations/
 
-Service artwork:
-    assets/services/
-
-Product artwork:
-    assets/products/
-
-Gallery artwork:
-    assets/gallery/
-
-Technical illustrations:
-    assets/illustrations/
-
-The gallery and product images are intentionally vector-based so the site
-stays fast, sharp on high-DPI screens and free of external image
-dependencies. Replace any SVG later with your own real project photos
-without changing the surrounding layout.
+Most editorial images use WebP to reduce download size while keeping
+image quality high. The browser loads these directly; no conversion or
+image service is required.
 
 6. DESIGN UPDATE
 ----------------

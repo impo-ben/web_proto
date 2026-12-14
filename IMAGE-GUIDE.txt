@@ -1,58 +1,15 @@
-PROTOLEAP IMAGE MANAGEMENT
+IMAGE GUIDE
+===========
 
-Edit image-config.js to change any image. Put your photos in assets/ and use their exact relative paths (case sensitive). JPG, PNG, WebP and SVG work. Product cover and popup header are independently configurable. Gallery detail defaults to the same project thumbnail but can be changed independently. Eleven product tiles have clearly labeled placeholders; four use supplied PNGs (Custom 3d printed Parts assigned to Rapid Concept Models; verify suitability). No new real photos were supplied for other items.
+Edit image-config.js to change images connected through a data-image key.
+Use exact relative paths and matching file extensions. JPG, PNG, WebP and SVG
+are supported. WebP is used for the supplied editorial photography because it
+keeps downloads smaller while retaining good visual quality.
 
-IMAGE SLOTS
-product-cover-robotics = assets/products/robotics-kit.svg
-product-header-robotics = assets/products/robotics-kit.svg
-product-cover-iot = assets/products/iot-board.svg
-product-header-iot = assets/products/iot-board.svg
-product-cover-pcb = assets/products/pcb-module.svg
-product-header-pcb = assets/products/pcb-module.svg
-product-cover-3d = assets/products/3d-component.svg
-product-header-3d = assets/products/3d-component.svg
-product-starter-kit = assets/products/items/starter-kit.svg
-product-line-follower-kit = assets/products/items/line-follower-kit.svg
-product-obstacle-avoidance-kit = assets/products/items/obstacle-avoidance-kit.svg
-product-competition-ready-kit = assets/products/items/competition-ready-kit.svg
-product-basic-sensor-board = assets/products/items/basic-sensor-board.svg
-product-wi-fi-connected-board = assets/products/items/wi-fi-connected-board.svg
-product-multi-sensor-gateway-board = assets/products/items/multi-sensor-gateway-board.svg
-product-single-layer-prototype-board = assets/products/items/single-layer-prototype-board.svg
-product-double-layer-design-board = assets/products/items/double-layer-design-board.svg
-product-sensor-interface-module = assets/products/items/sensor-interface-module.svg
-product-power-control-module = assets/products/items/power-control-module.svg
-product-enclosure-sets = assets/products/items/enclosure-sets.png
-product-mounting-bracket-sets = assets/products/items/mounting-bracket-sets.png
-product-functional-mechanism-parts = assets/products/items/functional-mechanism-parts.png
-product-rapid-concept-models = assets/products/items/rapid-concept-models.png
-gallery-agriculture-rover = assets/gallery/robotics-01.svg
-gallery-agriculture-rover-detail = assets/gallery/robotics-01.svg
-gallery-smart-irrigation-system = assets/gallery/iot-01.svg
-gallery-smart-irrigation-system-detail = assets/gallery/iot-01.svg
-gallery-flood-monitoring-system = assets/gallery/iot-02.svg
-gallery-flood-monitoring-system-detail = assets/gallery/iot-02.svg
-gallery-surveillance-robot = assets/gallery/robotics-02.svg
-gallery-surveillance-robot-detail = assets/gallery/robotics-02.svg
-gallery-smart-farm = assets/gallery/electronics-01.svg
-gallery-smart-farm-detail = assets/gallery/electronics-01.svg
-gallery-river-water-cleaning-robot = assets/gallery/robotics-03.svg
-gallery-river-water-cleaning-robot-detail = assets/gallery/robotics-03.svg
-gallery-rfid-smart-attendance = assets/gallery/iot-03.svg
-gallery-rfid-smart-attendance-detail = assets/gallery/iot-03.svg
-gallery-obstacle-avoidance-robot = assets/gallery/robotics-04.svg
-gallery-obstacle-avoidance-robot-detail = assets/gallery/robotics-04.svg
-gallery-3d-prototype-components = assets/gallery/3d-01.svg
-gallery-3d-prototype-components-detail = assets/gallery/3d-01.svg
-gallery-ai-vision-module = assets/gallery/ai-01.svg
-gallery-ai-vision-module-detail = assets/gallery/ai-01.svg
-service-robotics = assets/services/robotics.svg
-service-embedded = assets/services/embedded.svg
-service-iot = assets/services/iot.svg
-service-ai = assets/services/ai.svg
-service-pcb = assets/services/pcb.svg
-service-3d = assets/services/3d.svg
-service-project = assets/illustrations/prototyping.svg
-service-training = assets/services/training.svg
-service-workshop = assets/services/workshop.svg
-hero = assets/branding/hero-tech.svg
+Service cards use separate images from assets/editorial/service-*.webp.
+Training cards use assets/supplied/training-1.webp through training-11.webp.
+This keeps the service and training sections visually distinct.
+
+Product covers and modal images are mapped in image-config.js. Gallery
+thumbnails and full-size images are stored in assets/supplied/. Product
+illustrations used by the product modal are in assets/editorial/.

@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- 5. ACTIVE NAV SECTION ---------- */
   const navLinks = document.querySelectorAll('[data-nav]');
-  const sections = ['home','about','services','products','training','in-motion','gallery','contact']
+  const sections = ['home','about','services','products','training','gallery','contact']
     .map(id => document.getElementById(id)).filter(Boolean);
 
   const setActiveNav = () => {

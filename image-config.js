@@ -24,7 +24,7 @@ window.PROTOLEAP_IMAGES = {
   "product-rapid-concept-models": "assets/editorial/product-rapid-concept-models.webp",
   "service-robotics": "assets/editorial/service-robotics.webp",
   "service-embedded": "assets/editorial/service-embedded.webp",
-  "service-iot": "assets/editorial/service-iot.webp",
+  "service-iot": "assets/editorial/service-web-software.webp",
   "service-ai": "assets/editorial/service-ai.webp",
   "service-pcb": "assets/editorial/service-pcb.webp",
   "service-3d": "assets/editorial/service-3d.webp",
@@ -32,11 +32,9 @@ window.PROTOLEAP_IMAGES = {
   "service-training": "assets/editorial/service-training.webp",
   "service-workshop": "assets/editorial/service-workshop.webp",
   "hero": "assets/supplied/hero.webp",
-  "service-custom": "assets/editorial/service-custom.webp",
-  "training-robotics": "assets/editorial/training-robotics.webp",
-  "training-embedded": "assets/editorial/training-embedded.webp",
-  "training-ai": "assets/editorial/training-ai.webp",
-  "training-prototyping": "assets/editorial/training-prototyping.webp",
+  "service-custom": "assets/supplied/training-11.webp",
+
+
   "training-1": "assets/supplied/training-1.webp",
   "training-2": "assets/supplied/training-2.webp",
   "training-3": "assets/supplied/training-3.webp",
@@ -47,13 +45,5 @@ window.PROTOLEAP_IMAGES = {
   "training-8": "assets/supplied/training-8.webp",
   "training-9": "assets/supplied/training-9.webp",
   "training-10": "assets/supplied/training-10.webp",
-  "training-11": "assets/supplied/training-11.webp",
-  "events": "assets/supplied/events.webp",
-  "gallery-1": "assets/supplied/gallery-1.webp",
-  "gallery-2": "assets/supplied/gallery-2.webp",
-  "gallery-3": "assets/supplied/gallery-3.webp",
-  "gallery-4": "assets/supplied/gallery-4.webp",
-  "gallery-5": "assets/supplied/gallery-5.webp",
-  "gallery-6": "assets/supplied/gallery-6.webp",
-  "gallery-7": "assets/supplied/gallery-7.webp"
+  "training-11": "assets/supplied/training-11.webp"
 };

@@ -1,1 +1,8 @@
-Open index.html to preview. Logo is the supplied transparent image, cropped to remove empty margins. Gallery is removed from the page and image configuration; old gallery assets are retained in the archive. Training cards describe existing service areas, not confirmed course schedules or fees. Product visuals are AI-generated concepts. Configure the Web3Forms access key in index.html for direct form delivery; otherwise the form opens an email draft. Existing contact details are retained.
+The site opens from index.html. The header and mobile navigation no longer link to
+“In Motion”; the section itself remains available through the page and footer.
+Service cards now use distinct assets/editorial/service-*.webp artwork. Training
+cards retain their own assets/supplied/training-*.webp images. The old SVG-only
+assets/services/ and assets/gallery/ folders have been removed because the live
+page uses editorial and supplied imagery instead. Product visuals are illustrative
+concept imagery. Configure the Web3Forms access key in index.html for direct form
+delivery; otherwise the form opens an email draft. Existing contact details remain.
